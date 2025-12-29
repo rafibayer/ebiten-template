@@ -10,11 +10,6 @@ import (
 	"github.com/hajimehoshi/ebiten/v2/vector"
 )
 
-const (
-	screenW = 700
-	screenH = 700
-)
-
 func (g *Game) Draw(screen *ebiten.Image) {
 	drawScreenSpace(g, screen)
 	drawWorldSpace(g)
@@ -27,10 +22,10 @@ func (g *Game) Draw(screen *ebiten.Image) {
 func (g *Game) cameraOpts() *ebiten.DrawImageOptions {
 	// translate op for drawing world in screen space with pan and zoom
 	op := &ebiten.DrawImageOptions{}
-	op.GeoM.Translate(-g.camX, -g.camY)       // Pan (world space)
-	op.GeoM.Translate(-screenW/2, -screenH/2) //  Move pivot to center of screen
-	op.GeoM.Scale(g.zoom, g.zoom)             // Zoom
-	op.GeoM.Translate(screenW/2, screenH/2)   //  Move pivot back
+	op.GeoM.Translate(-g.camX, -g.camY)                                                        // Pan (world space)
+	op.GeoM.Translate(-float64(g.Settings.ScreenWidth)/2, -float64(g.Settings.ScreenHeight)/2) //  Move pivot to center of screen
+	op.GeoM.Scale(g.zoom, g.zoom)                                                              // Zoom
+	op.GeoM.Translate(float64(g.Settings.ScreenWidth)/2, float64(g.Settings.ScreenHeight)/2)   //  Move pivot back
 	return op
 }
 

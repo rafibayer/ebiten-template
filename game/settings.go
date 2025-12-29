@@ -11,8 +11,8 @@ type Settings struct {
 var DefaultSettings = Settings{
 	TPS: 60,
 
-	GameWidth:  1000,
-	GameHeight: 1000,
+	GameWidth:  1600,
+	GameHeight: 900,
 
 	ScreenWidth:  1920,
 	ScreenHeight: 1080,
